@@ -20,9 +20,11 @@ jobs:
       - run: |
           unzip -o "www/index-html (1).zip" -d www
           ls -la www
+          ls -la assets
           npm install
           npx cap add android
           npx cap sync android
+          npx -y @capacitor/assets generate --android --iconBackgroundColor '#0e5285'
       - working-directory: android
         run: |
           chmod +x gradlew
@@ -31,3 +33,4 @@ jobs:
         with:
           name: Balik-Kacisi-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
