@@ -1,0 +1,9 @@
+{
+  "appId": "com.balikkacisi.app",
+  "appName": "Balık Kaçışı",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0e5285"
+  }
+}
