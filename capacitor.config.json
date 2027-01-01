@@ -1,6 +1,6 @@
 {
   "appId": "com.balikkacisi.app",
-  "appName": "Balık Kaçışı",
+  "appName": "Coral Escape",
   "webDir": "www",
   "bundledWebRuntime": false,
   "android": {
