@@ -30,7 +30,8 @@ jobs:
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p, "r", encoding="utf-8").read()
           k = "com.google.android.gms.ads.APPLICATION_ID"
-          v = "ca-app-pub-3940256099942544~3347511713"
+          v = "ca-app-pub-6219639346972056~9605368443"
+         
           tag = '<meta-data android:name="' + k + '" android:value="' + v + '" />'
           if k not in s:
               s = s.replace("</application>", "    " + tag + "\n    </application>", 1)
