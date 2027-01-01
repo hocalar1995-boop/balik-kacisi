@@ -23,7 +23,19 @@ jobs:
           ls -la assets
           npm install
           npx cap add android
+          npm install @capacitor-community/admob
           npx cap sync android
+          python3 - << 'PY'
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p, "r", encoding="utf-8").read()
+          k = "com.google.android.gms.ads.APPLICATION_ID"
+          v = "ca-app-pub-3940256099942544~3347511713"
+          tag = '<meta-data android:name="' + k + '" android:value="' + v + '" />'
+          if k not in s:
+              s = s.replace("</application>", "    " + tag + "\n    </application>", 1)
+          open(p, "w", encoding="utf-8").write(s)
+          PY
+
           npx -y @capacitor/assets generate --android --iconBackgroundColor '#0e5285'
       - working-directory: android
         run: |
