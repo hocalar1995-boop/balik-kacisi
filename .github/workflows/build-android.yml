@@ -26,7 +26,9 @@ jobs:
           CAP_MAJ=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]")
           npm install "@capacitor-community/admob@$CAP_MAJ"
           npx cap sync android
-          run: rm -f android/app/src/main/assets/public/*.zip
+          name:
+          run:
+          rm -f android/app/src/main/assets/public/*.zip
           
                     python3 - << 'PY'
           import re
