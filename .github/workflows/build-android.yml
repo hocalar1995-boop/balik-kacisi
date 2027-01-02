@@ -26,6 +26,15 @@ jobs:
           CAP_MAJ=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]")
           npm install "@capacitor-community/admob@$CAP_MAJ"
           npx cap sync android
+                    python3 - << 'PY'
+          import re
+          p = "android/variables.gradle"
+          s = open(p, encoding="utf-8").read()
+          s = re.sub(r"compileSdkVersion\s*=\s*\d+", "compileSdkVersion = 36", s)
+          s = re.sub(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 36", s)
+          open(p, "w", encoding="utf-8").write(s)
+          PY
+          
           python3 - << 'PY'
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p, "r", encoding="utf-8").read()
